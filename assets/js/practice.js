@@ -1,5 +1,9 @@
 import { AccuracyDB } from './common.js'
 
+/**
+ *
+ * @returns {is_matching, }
+ */
 function getPracticePreferences() {
   const LESSON_KEYS = ['Letters', 'Syllables', 'Words', 'Songs']
   let prefs = {}
@@ -19,11 +23,10 @@ function getPracticePreferences() {
   }
 
   // if matching and Songs is only one checked
-  if (prefs.is_matching && prefs['Songs'] && !(prefs['Letters'] || prefs['Syllables'] || prefs['Words'])) {
+  if (prefs.is_matching && prefs.Songs && !(prefs.Letters || prefs.Syllables || prefs.Words)) {
     alert('There are no Song quiz questions')
     return null
   }
-  // console.log(prefs)
   return prefs
 }
 
@@ -38,11 +41,11 @@ function processForm() {
     return
   }
 
-  let is_matching = prefs.is_matching
   // encode the preferences into the url
+  let is_matching = prefs.is_matching
   delete prefs.is_matching
   let query = new URLSearchParams(prefs).toString()
-  console.log(query)
+
   // redirect to appropriate page
   if (is_matching) {
     window.location.assign('matching.html?' + query)

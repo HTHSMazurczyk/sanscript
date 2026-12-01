@@ -1,9 +1,14 @@
 import * as common from './common.js'
 
+// initialize global variables
 let accuracies = new common.AccuracyDB('flashcards')
 let card_picker
-
 let front_text, back, back_text, front_audio_btn, back_audio_btn, correct_btn, incorrect_btn
+
+/**
+ * Gets references to all interactive elements, gets and filters questions,
+ * starts mainloop
+ */
 async function onloadFunction() {
   front_text = document.getElementById('front_text')
   front_audio_btn = document.getElementById('front_audio_btn')
@@ -20,7 +25,6 @@ async function onloadFunction() {
       cards,
     ),
   )
-  console.log(cards)
   card_picker = new common.CardPicker(accuracies, cards)
   if (Object.keys(cards).length > 0) {
     await mainloop(cards)
@@ -29,13 +33,17 @@ async function onloadFunction() {
   }
 }
 
+/**
+ * Writes question content (prompt, audio, answers) to screen. Resets formatting
+ * @param {Object} question
+ */
 function showCard(card) {
   front_text.innerText = card['front text'] + '\n'
 
   // create front text + audio
   let audio_name = card['front audio path']
   if (audio_name) {
-    front_audio_btn.style.display = 'inline-block' /* default */
+    front_audio_btn.style.display = 'inline-block' // default
     front_audio_btn.onclick = common.playAudioCallback(audio_name)
     common.playAudioCallback(audio_name)() // play on card load
   } else {
@@ -48,13 +56,18 @@ function showCard(card) {
 
   audio_name = card['back audio path']
   if (audio_name) {
-    back_audio_btn.style.display = 'inline-block' /* default */
+    back_audio_btn.style.display = 'inline-block' // default
     back_audio_btn.onclick = common.playAudioCallback(audio_name)
   } else {
     back_audio_btn.style.display = 'none'
   }
 }
 
+/**
+ * Runs the web page: picks cards, displays cards, handles user inputs, updates AccuracyDB
+ * @param {Object} cards (from `getCSVRows`)
+ * @returns Never
+ */
 async function mainloop(cards) {
   while (true) {
     const cardid = card_picker.getQuestionId()
@@ -105,8 +118,6 @@ async function mainloop(cards) {
     })
 
     accuracies.updateItem(card.id, user_correct)
-
-    // console.log('done!')
   }
 }
 

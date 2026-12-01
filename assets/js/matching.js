@@ -142,7 +142,7 @@ function grade(question) {
 
 /**
  * Runs the web page: picks question, displays question, handles user inputs, grades question, updates AccuracyDB
- * @param {Array<Object>} questions array of questions from `rowsToQuestions`
+ * @param {Object} questions (from `rowsToQuestions`)
  * @returns Never
  */
 async function mainloop(questions) {
