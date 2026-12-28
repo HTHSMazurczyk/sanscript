@@ -3,7 +3,7 @@ title: Lesson 1
 layout: default
 lessonScript: lesson.js
 ---
-
+<!-- Lesson Title -->
 <div class="container">
   <h1>
     <br />
@@ -20,6 +20,7 @@ lessonScript: lesson.js
   <hr />
 </div>
 
+<!-- Lesson Content -->
 <div class="container">
   <p>
     Lesson one, as I just said, is about the letters you will encounter. But before we get to that, I need to share a bit more information to make things easier. The letters that you see later on will look like English characters, but are not pronounced like English characters. This is the Romanized version of Sanskrit, or the International Alphabet of Sanskrit Transliteration (IAST). It basically makes the letters into English ones. You don’t need to know a whole lot about IAST, as it will be
@@ -33,24 +34,31 @@ lessonScript: lesson.js
   </p>
 </div>
 
+<!-- Table Header -->
 <h2 align="center">Consonants</h2>
 
 <!--Table for Consonants-->
 <div class="container" id="table-contain">
   <table class="letter-table">
-    {%assign col = 6%} {% for i in (0..7)%}
+    <!-- Loops through sequence for num of rows in table (seven) -->
+    {%assign col = 6%} 
+    {% for i in (0..7)%}
     <tr>
+      <!-- Creates the empty cells in the table -->
       {%if i > 1%} {%assign col = 5%}
       <td></td>
       {% endif %} {%if i > 4%} {%assign col = 3%}
       <td></td>
       {% endif %} {%if i > 6%} {%assign col = 1%}
       <td></td>
-      {% endif %} {% for letter in site.data.consonants limit:col offset:continue%}
+      {% endif %} 
+      <!-- Goes through list of consonants equal to the number of non-empty cells in a row and fills cell with consonant -->
+      {% for letter in site.data.consonants limit:col offset:continue%}
       <td class="letter-table-text tahoma">
         {{letter.iast}}
         <span class="text-capitalize tahoma">{{letter.iast}}</span>
         <p></p>
+        <!-- Button that plays audio for that consonant  -->
         <button type="button" class="btn btn-primary btn-sm" id="{{letter.id}}_btn" onclick="playAudio('{{letter.id}}')">
           <i class="bi bi-volume-down">
             <span class="visually-hidden">Play audio</span>
@@ -62,6 +70,8 @@ lessonScript: lesson.js
     {% endfor %}
   </table>
 </div>
+
+<!-- Lesson Content -->
 <div class="container">
   <br />
   <p>
@@ -71,15 +81,20 @@ lessonScript: lesson.js
   <br />
   <br />
 </div>
-<!--Table for Vowels-->
+
+<!--Tables for Vowels-->
 <div class="container d-flex justify-content-center">
   <div id="table-contain">
+    <!-- Left Table -->
     <table class="letter-table" style="width: 30%">
       <tr>
+        <!-- Columns for the letters -->
         <th colspan="2" class="letter-table-text" style="font-size: 1.1em">Transcription</th>
+        <!-- Column for audio buttons -->
         <th class="letter-table-text" style="font-size: 1.1em">Sound</th>
       </tr>
 
+      <!-- Populates left table with half of the vowels and respective audio buttons-->
       {{assign halfLen = site}} {% for letter in site.data.vowels limit:7 %}
       <tr>
         <td class="letter-table-text tahoma">{{letter.iast}}</td>
@@ -95,16 +110,21 @@ lessonScript: lesson.js
       {% endfor %}
     </table>
   </div>
+  <!-- Provides spacing between the two vowel tables -->
   <div class="spacer"></div>
   <div class="spacer"></div>
   <div class="spacer"></div>
   <div id="table-contain">
+    <!-- Right Table -->
     <table class="letter-table" style="width: 30%">
       <tr>
+        <!-- Columns for the letters -->
         <th colspan="2" class="letter-table-text" style="font-size: 1.1em">Transcription</th>
+        <!-- Column for audio buttons -->
         <th class="letter-table-text" style="font-size: 1.1em">Sound</th>
       </tr>
 
+      <!-- Populates left table with half of the vowels and respective audio buttons-->
       {{assign halfLen = site}} {% for letter in site.data.vowels offset: continue %}
       <tr>
         <td class="letter-table-text tahoma">{{letter.iast}}</td>
@@ -122,6 +142,7 @@ lessonScript: lesson.js
   </div>
 </div>
 
+<!-- Lesson Content -->
 <div class="container">
   <br />
   <p>These vowels are going to be pretty important to know for the next lesson on syllables. The consonants are also going to be equally important in that regard, specifically the ones represented by two letters. These two-lettered consonants are considered one grouping, so they can never be split into the individual letters that make them up.</p>
@@ -135,15 +156,19 @@ lessonScript: lesson.js
 <div class="container" id="table-contain" style="width: 17%">
   <table class="w-100">
     <tr>
+      <!-- Columns for characters -->
       <th class="text-center" colspan="2">Codas</th>
+      <!-- Column for audio buttons -->
       <th class="text-center">Sound</th>
     </tr>
 
+    <!-- Creates row in table for each coda -->
     {% for coda in site.data.codas%}
     <tr>
       <td class="tahoma letter-table-text">{{coda.iast}}</td>
       <td class="text-capitalize tahoma letter-table-text">{{coda.iast}}</td>
       <td class="letter-table-text">
+        <!-- Audio button for coda (no audio for last coda) -->
         <button type="button" class="btn btn-primary btn-sm" id="letters" onclick="playAudio('{{coda.id}}')">
           <i class="bi bi-volume-down">
             <span class="visually-hidden">Play audio</span>
@@ -155,12 +180,14 @@ lessonScript: lesson.js
   </table>
 </div>
 
+<!-- Lesson Content -->
 <div class="container">
   <br />
   <hr />
   <p>And that brings us to the end of our lesson! Thank you so much for showing interest in learning Sanskrit! You should now try to practice these letters on the dedicated practice page. More information is available there, but it is recommended that you familiarize yourself with the letters, as they are quite literally the foundation of the upcoming lessons. With that said, I will see you next lesson!</p>
 </div>
 
+<!-- Link to next lesson -->
 <div class="container d-flex justify-content-end">
   <br />
   <p><a href="lesson2.html" class="next-lesson">Lesson 2 - Syllables</a></p>
